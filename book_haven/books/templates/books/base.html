@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Book Haven{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-icon">✦</span>
+            Book Haven<span class="logo-dot">.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'home' %}" class="active">Home</a>
+            <a href="#books">Books</a>
+        </nav>
+
+        <div class="nav-cart">
+            <button class="cart-button" type="button" id="cartButton">
+                <span>🛍</span>
+                <span>My Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="{% url 'home' %}" class="logo">
+            Book Haven<span class="logo-dot">.</span>
+        </a>
+
+        <p>Every book opens a new world.</p>
+
+        <span>© 2026 Book Haven. All rights reserved.</span>
+
+    </footer>
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}Book Haven | Online Bookstore{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content">
+        <span class="hero-label">WELCOME TO BOOK HAVEN</span>
+
+        <h1>Stories you'll<br>fall in love with.</h1>
+
+        <p>
+            Discover your next favorite read.
+            Explore stories, adventures, romance, and more.
+        </p>
+
+        <a href="#books" class="hero-btn">Explore Books</a>
+    </div>
+
+    <div class="hero-image">
+        <div class="hero-decoration">BOOKS & STORIES</div>
+        <div class="hero-icon">📚</div>
+    </div>
+
+</section>
+
+
+<!-- BOOK COLLECTION -->
+<section class="book-section" id="books">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">OUR COLLECTION</span>
+            <h2>Explore Our Books</h2>
+            <p>Find something wonderful to read.</p>
+        </div>
+
+        <span class="book-count">
+            {{ books|length }} Books Available
+        </span>
+
+    </div>
+
+
+    <!-- SEARCH BAR -->
+    <div class="search-container">
+        <span>⌕</span>
+
+        <input
+            type="text"
+            id="bookSearch"
+            placeholder="Search by book title or author..."
+        >
+    </div>
+
+
+
+    <!-- BOOK GRID -->
+    <div class="book-grid" id="bookGrid">
+
+        {% for book in books %}
+
+        <div
+            class="book-card"
+            data-title="{{ book.title|lower }}"
+            data-author="{{ book.author|lower }}"
+            data-category="{{ book.genre|lower }}"
+        >
+
+            <!-- BOOK COVER -->
+            <div class="book-image">
+
+                {% if book.cover_url %}
+
+                    <img
+                        src="{{ book.cover_url }}"
+                        alt="{{ book.title }}"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="image-placeholder" style="display:none;">
+                        📖
+                    </div>
+
+                {% else %}
+
+                    <div class="image-placeholder">
+                        📖
+                    </div>
+
+                {% endif %}
+
+                <span class="book-genre">
+                    {{ book.genre }}
+                </span>
+
+            </div>
+
+
+            <!-- BOOK INFORMATION -->
+            <div class="book-info">
+
+                <h3>{{ book.title }}</h3>
+
+                <p class="book-author">
+                    by {{ book.author }}
+                </p>
+
+                <p class="book-description">
+                    {{ book.description|truncatechars:90 }}
+                </p>
+
+
+                <!-- PRICE AND ADD TO CART -->
+                <div class="book-bottom">
+
+                    <div>
+                        <span class="price-label">PRICE</span>
+
+                        <p class="book-price">
+                            ₱{{ book.price|floatformat:2 }}
+                        </p>
+                    </div>
+
+
+                    <button
+                        class="add-cart-btn"
+                        onclick="addToCart('{{ book.id }}', '{{ book.title|escapejs }}', '{{ book.price }}')"
+                        {% if book.stock == 0 %}disabled{% endif %}
+                    >
+
+                        {% if book.stock == 0 %}
+
+                            Out of Stock
+
+                        {% else %}
+
+                            + Add to Cart
+
+                        {% endif %}
+
+                    </button>
+
+                </div>
+
+
+                <!-- STOCK INFORMATION -->
+                <p class="stock-info">
+
+                    {% if book.stock > 0 %}
+
+                        {{ book.stock }} copies available
+
+                    {% else %}
+
+                        Currently unavailable
+
+                    {% endif %}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-books">
+
+            <span>📚</span>
+
+            <h3>No books available yet</h3>
+
+            <p>Add your first books using Django Admin.</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- NO SEARCH RESULTS -->
+    <div class="no-results" id="noResults">
+
+        <h3>No books found.</h3>
+
+        <p>Try another title, author, or category.</p>
+
+    </div>
+
+</section>
+
+
+<!-- CART NOTIFICATION -->
+<div id="cartToast" class="cart-toast">
+
+    <span>✓</span>
+
+    <p id="toastMessage">
+        Book added to cart!
+    </p>
+
+</div>
+
+{% endblock %}
+
+
+<!-- JAVASCRIPT -->
+{% block extra_js %}
+
+<script src="{% static 'books/js/script.js' %}"></script>
+
+{% endblock %}
